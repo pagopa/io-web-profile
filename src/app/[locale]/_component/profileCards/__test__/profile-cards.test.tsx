@@ -21,11 +21,9 @@ describe('ProfileCards component', () => {
     await renderWithProviders(<div data-testid="profile-cards"><ProfileCards {...activeWalletProps} /></div>);
     const element = await screen.findByTestId('profile-cards')
     expect(element).toBeInTheDocument();
-    const disableTitle = screen.getAllByText(it.ioesco.profile.lockwallet)
-    expect(disableTitle.length).toBe(2)
-    disableTitle.forEach((el) => {
-      expect(el).toBeInTheDocument();
-    })
+    expect(screen.getByText(it.ioesco.profile.lockwallet)).toBeInTheDocument();
+    expect(screen.getByText(it.ioesco.profile.lockwalletdescription)).toBeInTheDocument();
+    expect(screen.getByText(it.ioesco.profile.lockwalletaction)).toBeInTheDocument();
   });
 
   test('should not render disable wallet card', async () => {

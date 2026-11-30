@@ -1,11 +1,10 @@
 'use client';
 import useFetch from '@/api/webProfileApiClient';
-import useFiscalCodeWhitelisted from '@/app/[locale]/_hooks/useFiscalCodeWhitelisted';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Alert, Button, Grid, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import { FAQ } from '../../../_component/accordion/faqDefault';
 import { Introduction } from '../../../_component/introduction/introduction';
 import Loader from '../../../_component/loader/loader';
@@ -38,7 +37,6 @@ const ThankYouPage = (): React.ReactElement => {
   const pathName = usePathname();
   
   const { isLoading } = useFetch();
-  const isFiscalCodeWhitelisted = useFiscalCodeWhitelisted();
 
   const handleGoProfileBtn = useCallback(() => {
     trackEvent('IO_BACK_TO_PROFILE', {
@@ -53,19 +51,14 @@ const ThankYouPage = (): React.ReactElement => {
     pushWithLocale(ROUTES.PROFILE_BLOCK);
   }, [pushWithLocale]);
 
-  const thankyoupagewallet = useMemo(
-    () => (isFiscalCodeWhitelisted ? 'thankyoupagewallet.itwallet' : 'thankyoupagewallet'),
-    [isFiscalCodeWhitelisted]
-  );
-
   const renderSummary = useCallback(
     (isIDPKnown: boolean) => {
       if (isIDPKnown) {
-        return <>{t(`${thankyoupagewallet}.title`)}</>;
+        return <>{t('thankyoupagewallet.title')}</>;
       }
-      return <>{t.rich(`${thankyoupagewallet}.description`, unlockioaccessRich)}</>;
+      return <>{t.rich('thankyoupagewallet.description', unlockioaccessRich)}</>;
     },
-    [t, thankyoupagewallet]
+    [t]
   );
 
   const trackAccordionOpen = useCallback((isOpen: boolean, element: number) => {
@@ -86,7 +79,7 @@ const ThankYouPage = (): React.ReactElement => {
     <>
       <Grid sx={commonBackgroundLightWithBack}>
         <Introduction
-          title={t(`${thankyoupagewallet}.title`)}
+          title={t('thankyoupagewallet.title')}
           summary={renderSummary(isIdpKnown())}
           summaryColumns={{ xs: 12, md: 7.5 }}
         />
@@ -112,14 +105,13 @@ const ThankYouPage = (): React.ReactElement => {
             </Button>
           }
         >
-          <Typography fontWeight={600}>{t(`${thankyoupagewallet}.banner`)}</Typography>
-          <Typography>{t(`${thankyoupagewallet}.bannertext`)}</Typography>
+          <Typography fontWeight={600}>{t('thankyoupagewallet.banner')}</Typography>
+          <Typography>{t('thankyoupagewallet.bannertext')}</Typography>
         </Alert>
       </Grid>
       <FAQ
         flow={Flows.REVOKEWALLET}
         onToggleFAQ={trackAccordionOpen}
-        isFiscalCodeWhitelisted={isFiscalCodeWhitelisted}
       />
     </>
   );

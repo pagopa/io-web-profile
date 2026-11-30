@@ -112,8 +112,4 @@ export const WebWalletApi = {
     });
     return extractResponse(result);
   },
-  getIsFiscalCodeWhitelisted: async () => {
-    const result = await webWalletApiClient.isFiscalCodeWhitelisted({});
-    return extractResponse(result);
-  },
 };

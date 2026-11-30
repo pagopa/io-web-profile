@@ -5,7 +5,6 @@ import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import { Grid, Tooltip, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo } from 'react';
-import useFiscalCodeWhitelisted from '../../_hooks/useFiscalCodeWhitelisted';
 
 type HomeWalletCardProps = {
   walletRevokeStatus?: WalletData;
@@ -20,8 +19,6 @@ const HomeWalletCard = ({
 }: HomeWalletCardProps): React.ReactElement => {
   const t = useTranslations('ioesco');
   const { callFetchWithRetries } = useFetch();
-
-  const isFiscalCodeWhitelisted = useFiscalCodeWhitelisted();
 
   useEffect(() => {
     if (isProfileAvailable) {
@@ -48,27 +45,14 @@ const HomeWalletCard = ({
   const walletCardTooltip = useMemo(() => {
     if (walletRevokeStatus?.is_revoked) {
       return t('common.notactive');
-    } else {
-      if (isFiscalCodeWhitelisted) {
-        return t('profile.itwallet.walletbullettooltip');
-      } else {
-        return t('profile.walletbullettooltip');
-      }
     }
-  }, [walletRevokeStatus?.is_revoked, t, isFiscalCodeWhitelisted]);
-
-  const walletBullet = useMemo(() => {
-    if (isFiscalCodeWhitelisted) {
-      return t('profile.itwallet.walletbullet');
-    } else {
-      return t('profile.walletbullet');
-    }
-  }, [t, isFiscalCodeWhitelisted]);
+    return t('profile.walletbullettooltip');
+  }, [walletRevokeStatus?.is_revoked, t]);
 
   return walletRevokeStatus !== undefined ? (
     <Grid container>
       <Grid xs={10} item padding={3}>
-        <Typography variant="body2">{walletBullet}</Typography>
+        <Typography variant="body2">{t('profile.walletbullet')}</Typography>
         <Typography variant="sidenav">{walletCardTitle}</Typography>
       </Grid>
       <Grid xs={2} item textAlign={'center'} alignSelf={'center'}>
