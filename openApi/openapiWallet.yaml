@@ -67,29 +67,6 @@ paths:
           $ref: '#/components/responses/BadGateway'
         '504':
           $ref: '#/components/responses/GatewayTimeout'
-  /whitelisted-fiscal-code:
-    get:
-      summary: Check if the fiscal code is whitelisted
-      operationId: isFiscalCodeWhitelisted
-      security:
-        - bearerAuth: []
-      responses:
-        '200':
-          description: Successfully retrieved
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/WhitelistedFiscalCodeData'
-        '400':
-          $ref: '#/components/responses/BadRequest'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '422':
-          $ref: '#/components/responses/UnprocessableContent'
-        '500':
-          $ref: '#/components/responses/InternalServerError'
-        '502':
-          $ref: '#/components/responses/BadGateway'
 components:
   securitySchemes:
     bearerAuth:
@@ -168,15 +145,6 @@ components:
       required:
         - id
         - is_revoked
-    WhitelistedFiscalCodeData:
-      description: |-
-        Describes if the fiscal code is whitelisted.
-      type: object
-      properties:
-        is_whitelisted:
-          type: boolean
-      required:
-        - is_whitelisted
     ProblemJson:
       type: object
       properties:
