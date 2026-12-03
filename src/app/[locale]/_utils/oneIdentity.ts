@@ -1,0 +1,25 @@
+import { isBrowser } from './common';
+import { cookieRead } from './cookie-utils';
+
+export const ONE_ID_COOKIE = 'oneid';
+
+export type OneIdentityEnv = 'prod' | 'uat';
+
+const isOneIdentityEnv = (value: unknown): value is OneIdentityEnv =>
+  value === 'prod' || value === 'uat';
+
+const oneIdentityEnvFromBuild = () => {
+  const env = process.env.NEXT_PUBLIC_ONE_IDENTITY_ENV;
+  return isOneIdentityEnv(env) ? env : undefined;
+};
+
+const oneIdentityEnvFromCookie = () => {
+  if (!isBrowser()) {
+    return undefined;
+  }
+  const value = cookieRead(ONE_ID_COOKIE, 'string');
+  return isOneIdentityEnv(value) ? value : undefined;
+};
+
+/** `undefined` means OneIdentity is disabled (legacy login flow) */
+export const getOneIdentityEnv = () => oneIdentityEnvFromBuild() ?? oneIdentityEnvFromCookie();
