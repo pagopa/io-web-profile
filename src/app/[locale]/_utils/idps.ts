@@ -1,4 +1,4 @@
-import { SpidLevels } from '../_component/selectIdp/idpList';
+import { SpidLevels } from '../_model/SpidLevels';
 import { getLoginFlow, isEnvConfigEnabled } from './common';
 import { trackEvent } from './mixpanel';
 import { storageLoginInfoOps } from './storage';

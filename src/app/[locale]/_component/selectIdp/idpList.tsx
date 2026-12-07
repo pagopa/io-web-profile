@@ -2,6 +2,7 @@ import { Button, Grid, Icon } from '@mui/material';
 import { SHA256 } from 'crypto-js';
 import useLogin from '../../_hooks/useLogin';
 import { IDPS, IdentityProvider } from '../../_utils/idps';
+import { SpidLevels } from '../../_model/SpidLevels';
 
 import { storageLoginInfoOps, storagePrivilegeOps, storageTokenOps } from '../../_utils/storage';
 import { userFromJwtToken } from '../../_utils/jwt';
@@ -13,20 +14,6 @@ type IdpList = {
   spidLevel: SpidLevels;
   loginPage: string;
 };
-
-type SpidLevelL1 = {
-  type: 'L1';
-};
-
-type SpidLevelL2 = {
-  type: 'L2';
-};
-
-type SpidLevelL3 = {
-  type: 'L3';
-};
-
-export type SpidLevels = SpidLevelL1 | SpidLevelL2 | SpidLevelL3;
 
 export function IdpList({ spidLevel, loginPage }: IdpList) {
   const { userLogged } = useLogin();

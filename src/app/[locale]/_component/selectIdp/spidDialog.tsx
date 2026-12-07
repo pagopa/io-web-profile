@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import useGetIdps from '../../_hooks/useGetIdps';
 import useOneIdentityEnv from '../../_hooks/useOneIdentityEnv';
 import { OneIdentityEnv, getOneIdentityCdnBaseUrl } from '../../_utils/oneIdentity';
-import { SpidLevels } from './idpList';
+import { SpidLevels } from '../../_model/SpidLevels';
 import { SelectIdp } from './selectIdp';
 
 type SpidDialogProps = {

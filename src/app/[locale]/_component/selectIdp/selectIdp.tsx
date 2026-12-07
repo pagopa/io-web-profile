@@ -1,6 +1,7 @@
 import { Box, Button, Dialog, Typography } from '@mui/material';
 import React from 'react';
-import { IdpList, SpidLevels } from './idpList';
+import { SpidLevels } from '../../_model/SpidLevels';
+import { IdpList } from './idpList';
 
 type SelectIdpProps = {
   isOpen: boolean;

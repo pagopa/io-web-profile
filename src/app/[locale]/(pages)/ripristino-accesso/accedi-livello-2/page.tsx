@@ -4,23 +4,22 @@ import { CieIcon } from '@pagopa/mui-italia/icons/CieIcon';
 import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SpidLevels } from '../../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import { goCIE } from '@/app/[locale]/_utils/idps';
 import useToken from '@/app/[locale]/_hooks/useToken';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
+const SPID_LEVEL: SpidLevels = { type: 'L2' };
+
 const Access = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const { removeToken } = useToken();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
-  const spidLevel: SpidLevels = {
-    type: 'L2',
-  };
 
   const handleCIELogin = () => {
     removeToken();
-    goCIE(spidLevel, ROUTES.LOGIN_L2);
+    goCIE(SPID_LEVEL, ROUTES.LOGIN_L2);
   };
 
   const handleSPIDLogin = () => {
@@ -119,7 +118,7 @@ const Access = (): React.ReactElement => {
 
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
+        spidLevel={SPID_LEVEL}
         onClose={setOpenDialog}
         currentPage={ROUTES.LOGIN_L2}
       />

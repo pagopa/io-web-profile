@@ -4,25 +4,24 @@ import { CieIcon } from '@pagopa/mui-italia/icons/CieIcon';
 import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SpidLevels } from '../../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import { goCIE } from '@/app/[locale]/_utils/idps';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
+const SPID_LEVEL: SpidLevels = { type: 'L3' };
+
 const Access = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
-  const spidLevel: SpidLevels = {
-    type: 'L3',
-  };
 
   const handleCIELogin = () => {
     trackEvent('IO_PROFILE_UNLOCK_ACCESS_L3_CIE', {
       event_category: 'UX',
       event_type: 'action',
     });
-    goCIE(spidLevel, ROUTES.LOGIN_L3);
+    goCIE(SPID_LEVEL, ROUTES.LOGIN_L3);
   };
 
   const handleSPIDLogin = () => {
@@ -136,7 +135,7 @@ const Access = (): React.ReactElement => {
 
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
+        spidLevel={SPID_LEVEL}
         onClose={setOpenDialog}
         currentPage={ROUTES.LOGIN_L3}
       />

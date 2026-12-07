@@ -9,18 +9,17 @@ import { Introduction } from '../../_component/introduction/introduction';
 import { commonBackgroundDark } from '../../_utils/styles';
 import { FAQ } from '../../_component/accordion/faqDefault';
 import { SpidDialog } from '../../_component/selectIdp/spidDialog';
-import { SpidLevels } from '../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../_model/SpidLevels';
 import { goCIE } from '../../_utils/idps';
 import { trackEvent } from '../../_utils/mixpanel';
 import { ROUTES } from '../../_utils/routes';
+
+const SPID_LEVEL: SpidLevels = { type: 'L1' };
 
 const Init = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
 
-  const spidLevel: SpidLevels = {
-    type: 'L1',
-  };
 
   useEffect(() => {
     trackEvent('IO_SESSION_EXIT_LOGIN', {
@@ -31,7 +30,7 @@ const Init = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_SESSION_EXIT_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    goCIE(spidLevel, ROUTES.LOGOUT_INIT);
+    goCIE(SPID_LEVEL, ROUTES.LOGOUT_INIT);
   };
 
   const handleSPIDLogin = () => {
@@ -93,7 +92,7 @@ const Init = (): React.ReactElement => {
       <FAQ />
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
+        spidLevel={SPID_LEVEL}
         onClose={setOpenDialog}
         currentPage={ROUTES.LOGOUT_INIT}
       />

@@ -1,4 +1,4 @@
-import { SpidLevels } from '../_component/selectIdp/idpList';
+import { SpidLevels } from './SpidLevels';
 
 export type LoginInfo = {
   idpSecurityLevel: SpidLevels;

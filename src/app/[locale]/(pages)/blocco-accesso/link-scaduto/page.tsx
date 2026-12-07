@@ -4,7 +4,7 @@ import { CieIcon } from '@pagopa/mui-italia/icons/CieIcon';
 import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { SpidLevels } from '../../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import Timeout from '../../../_icons/timeout';
 import { COMMON_PADDING_HERO } from '../../../_utils/styles';
@@ -12,13 +12,12 @@ import { goCIE } from '../../../_utils/idps';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
+const SPID_LEVEL: SpidLevels = { type: 'L2' };
+
 const ExpiredMagicLink = () => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
 
-  const spidLevel: SpidLevels = {
-    type: 'L2',
-  };
 
   useEffect(() => {
     trackEvent('IO_LOCK_ACCESS_EXPIRED_LINK', { event_category: 'UX', event_type: 'screen_view' });
@@ -94,7 +93,7 @@ const ExpiredMagicLink = () => {
                 variant="contained"
                 fullWidth
                 startIcon={<CieIcon />}
-                onClick={() => goCIE(spidLevel, ROUTES.EXPIRED_MAGIC_LINK)}
+                onClick={() => goCIE(SPID_LEVEL, ROUTES.EXPIRED_MAGIC_LINK)}
               >
                 {t('common.logincie')}
               </Button>
@@ -105,7 +104,7 @@ const ExpiredMagicLink = () => {
 
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
+        spidLevel={SPID_LEVEL}
         onClose={setOpenDialog}
         currentPage={ROUTES.EXPIRED_MAGIC_LINK}
       />
