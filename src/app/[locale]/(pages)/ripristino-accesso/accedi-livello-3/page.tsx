@@ -137,9 +137,7 @@ const Access = (): React.ReactElement => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={spidLevel}
-        onClose={opn => {
-          setOpenDialog(opn);
-        }}
+        onClose={setOpenDialog}
         currentPage={ROUTES.LOGIN_L3}
       />
     </Grid>

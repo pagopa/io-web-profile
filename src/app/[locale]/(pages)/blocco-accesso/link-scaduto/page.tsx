@@ -106,9 +106,7 @@ const ExpiredMagicLink = () => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={spidLevel}
-        onClose={open => {
-          setOpenDialog(open);
-        }}
+        onClose={setOpenDialog}
         currentPage={ROUTES.EXPIRED_MAGIC_LINK}
       />
     </Grid>
