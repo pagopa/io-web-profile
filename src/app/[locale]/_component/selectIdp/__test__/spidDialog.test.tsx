@@ -1,0 +1,111 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
+import { IDP } from '@pagopa/mui-italia';
+import { renderWithProviders } from '@/app/[locale]/_utils/test-utils';
+import useGetIdps from '../../../_hooks/useGetIdps';
+import useOneIdentityEnv from '../../../_hooks/useOneIdentityEnv';
+import { SelectIdp } from '../selectIdp';
+import { SpidDialog } from '../spidDialog';
+
+vi.mock('../../../_hooks/useOneIdentityEnv', () => ({ default: vi.fn() }));
+vi.mock('../../../_hooks/useGetIdps', () => ({ default: vi.fn() }));
+// the legacy dialog is covered by its own flow: here we only check that it is chosen
+vi.mock('../selectIdp', () => ({
+  SelectIdp: vi.fn(() => <div data-testid="legacy-select-idp" />),
+}));
+
+const useOneIdentityEnvMock = vi.mocked(useOneIdentityEnv);
+const useGetIdpsMock = vi.mocked(useGetIdps);
+const SelectIdpMock = vi.mocked(SelectIdp);
+
+const IDPS: IDP[] = [
+  {
+    entityID: 'https://posteid.poste.it',
+    pointer: 'LATEST_SPID',
+    status: 'OK',
+    idpSSOEndpoints: {},
+    certificates: [],
+    friendlyName: 'Poste Italiane SpA',
+    active: true,
+  },
+];
+
+const renderSpidDialog = (isOpen = true, onClose = vi.fn()) =>
+  renderWithProviders(
+    <SpidDialog isOpen={isOpen} spidLevel={{ type: 'L2' }} onClose={onClose} currentPage="/accedi/" />
+  );
+
+beforeEach(() => {
+  useOneIdentityEnvMock.mockReset();
+  useGetIdpsMock.mockReset();
+  useGetIdpsMock.mockReturnValue({ idps: [], loading: true, error: false });
+});
+
+describe('SpidDialog', () => {
+  describe('when OneIdentity is disabled', () => {
+    test('renders the legacy Identity Provider selection with the same props', async () => {
+      useOneIdentityEnvMock.mockReturnValue(undefined);
+      const onClose = vi.fn();
+
+      await renderSpidDialog(true, onClose);
+
+      expect(screen.getByTestId('legacy-select-idp')).toBeInTheDocument();
+      expect(SelectIdpMock).toHaveBeenLastCalledWith(
+        { isOpen: true, spidLevel: { type: 'L2' }, onClose, currentPage: '/accedi/' },
+        expect.anything()
+      );
+      expect(useGetIdpsMock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when OneIdentity is enabled', () => {
+    beforeEach(() => {
+      useOneIdentityEnvMock.mockReturnValue('uat');
+    });
+
+    test('fetches the list of the OneIdentity environment only while open', async () => {
+      await renderSpidDialog(false);
+
+      expect(useGetIdpsMock).toHaveBeenLastCalledWith({ env: 'uat', enabled: false });
+      expect(screen.queryByText('Accedi con SPID')).not.toBeInTheDocument();
+    });
+
+    test('shows the loading state while the list is loading', async () => {
+      await renderSpidDialog();
+
+      expect(useGetIdpsMock).toHaveBeenLastCalledWith({ env: 'uat', enabled: true });
+      expect(screen.getByText('Accedi con SPID')).toBeInTheDocument();
+      expect(screen.getByTestId('spid-select-skeleton-0')).toBeInTheDocument();
+    });
+
+    test('shows the Identity Providers with their logo from the OneIdentity CDN', async () => {
+      useGetIdpsMock.mockReturnValue({ idps: IDPS, loading: false, error: false });
+
+      await renderSpidDialog();
+
+      expect(screen.getByLabelText('Poste ID')).toBeInTheDocument();
+      expect(screen.getByTestId('spid-select-https://posteid.poste.it-logo')).toHaveAttribute(
+        'src',
+        `https://assets.uat.oneid.pagopa.it/assets/idps/${btoa('https://posteid.poste.it')}.png`
+      );
+      expect(screen.queryByTestId('legacy-select-idp')).not.toBeInTheDocument();
+    });
+
+    test('shows the error state when the list cannot be loaded', async () => {
+      useGetIdpsMock.mockReturnValue({ idps: [], loading: false, error: true });
+
+      await renderSpidDialog();
+
+      expect(screen.getByTestId('spid-select-error-state')).toBeInTheDocument();
+    });
+
+    test('notifies the page with `false` when the dialog is closed', async () => {
+      const onClose = vi.fn();
+
+      await renderSpidDialog(true, onClose);
+      fireEvent.click(screen.getByRole('button', { name: 'Chiudi' }));
+
+      expect(onClose).toHaveBeenCalledWith(false);
+    });
+  });
+});

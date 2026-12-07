@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { Introduction } from '../../_component/introduction/introduction';
 import { commonBackgroundDark } from '../../_utils/styles';
 import { FAQ } from '../../_component/accordion/faqDefault';
-import { SelectIdp } from '../../_component/selectIdp/selectIdp';
+import { SpidDialog } from '../../_component/selectIdp/spidDialog';
 import { SpidLevels } from '../../_component/selectIdp/idpList';
 import { goCIE } from '../../_utils/idps';
 import { trackEvent } from '../../_utils/mixpanel';
@@ -91,7 +91,7 @@ const Init = (): React.ReactElement => {
         </Grid>
       </Grid>
       <FAQ />
-      <SelectIdp
+      <SpidDialog
         isOpen={openDialog}
         spidLevel={spidLevel}
         onClose={setOpenDialog}

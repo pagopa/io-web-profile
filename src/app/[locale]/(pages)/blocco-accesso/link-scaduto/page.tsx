@@ -5,7 +5,7 @@ import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { SpidLevels } from '../../../_component/selectIdp/idpList';
-import { SelectIdp } from '../../../_component/selectIdp/selectIdp';
+import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import Timeout from '../../../_icons/timeout';
 import { COMMON_PADDING_HERO } from '../../../_utils/styles';
 import { goCIE } from '../../../_utils/idps';
@@ -103,7 +103,7 @@ const ExpiredMagicLink = () => {
         </Grid>
       </Grid>
 
-      <SelectIdp
+      <SpidDialog
         isOpen={openDialog}
         spidLevel={spidLevel}
         onClose={open => {
