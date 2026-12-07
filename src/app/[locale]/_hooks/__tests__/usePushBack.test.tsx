@@ -1,4 +1,3 @@
-import { test, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import usePushBack from '../usePushBack';
 

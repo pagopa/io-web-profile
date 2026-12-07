@@ -1,6 +1,5 @@
 import { renderHook } from '@testing-library/react';
 import useLocalePush from '../useLocalePush';
-import { test, vi } from 'vitest';
 
 vi.mock('next-intl/client', () => ({
   useRouter() {

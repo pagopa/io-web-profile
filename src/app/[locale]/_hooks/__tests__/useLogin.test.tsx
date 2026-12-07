@@ -5,7 +5,6 @@ import * as storageUtils from '../../_utils/storage';
 import { User } from '../../_model/User';
 import { ROUTES } from '../../_utils/routes';
 import { pushMock } from '../../../../../test.setup';
-import { expect, test, vi } from 'vitest';
 
 describe('useLogin hook', () => {
   beforeEach(() => {

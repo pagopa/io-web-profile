@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { extractResponse } from '../api-utils';
 import * as t from 'io-ts';
 import { IResponseType } from '@pagopa/ts-commons/lib/requests';
