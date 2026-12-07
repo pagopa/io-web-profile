@@ -23,3 +23,12 @@ const oneIdentityEnvFromCookie = () => {
 
 /** `undefined` means OneIdentity is disabled (legacy login flow) */
 export const getOneIdentityEnv = () => oneIdentityEnvFromBuild() ?? oneIdentityEnvFromCookie();
+
+const ONE_IDENTITY_URLS: Record<OneIdentityEnv, { idps: string; cdnBaseUrl: string }> = {
+  prod: { idps: 'https://oneid.pagopa.it/idps', cdnBaseUrl: 'https://assets.oneid.pagopa.it' },
+  uat: { idps: 'https://uat.oneid.pagopa.it/idps', cdnBaseUrl: 'https://assets.uat.oneid.pagopa.it' },
+};
+
+export const getOneIdentityIdpsUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].idps;
+
+export const getOneIdentityCdnBaseUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].cdnBaseUrl;
