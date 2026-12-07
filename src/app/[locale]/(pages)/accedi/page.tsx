@@ -5,7 +5,7 @@ import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { SpidLevels } from '../../_component/selectIdp/idpList';
-import { SelectIdp } from '../../_component/selectIdp/selectIdp';
+import { SpidDialog } from '../../_component/selectIdp/spidDialog';
 import useLocalePush from '../../_hooks/useLocalePush';
 import { FLOW_PARAMS, getLoginFlow, isBrowser, localeFromStorage } from '../../_utils/common';
 import { extractToken, parseJwt, userFromJwtToken } from '../../_utils/jwt';
@@ -219,7 +219,7 @@ const Access = (): React.ReactElement => {
           </Button>
         </Grid>
       </Grid>
-      <SelectIdp
+      <SpidDialog
         isOpen={openDialog}
         spidLevel={spidLevel}
         onClose={opn => {
