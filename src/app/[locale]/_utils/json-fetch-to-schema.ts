@@ -1,10 +1,6 @@
 import { Result, err, ok } from 'neverthrow';
 import { z } from 'zod';
 
-/**
- * Parses an unknown value against a Zod schema and lifts the outcome into a
- * `neverthrow` Result.
- */
 const parseWithSchema = <S extends z.ZodType>(
   schema: S,
   value: unknown

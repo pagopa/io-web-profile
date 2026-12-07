@@ -29,8 +29,6 @@ const ONE_IDENTITY_URLS: Record<OneIdentityEnv, { idps: string; cdn: string }> =
   uat: { idps: 'https://uat.oneid.pagopa.it/idps', cdn: 'https://assets.uat.oneid.pagopa.it' },
 };
 
-/** Endpoint returning the SPID Identity Providers list of the given OneIdentity environment */
 export const getOneIdentityIdpsUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].idps;
 
-/** CDN base url used by MISpidSelectOIDialog to resolve the Identity Providers logos */
 export const getOneIdentityCdnBaseUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].cdn;
