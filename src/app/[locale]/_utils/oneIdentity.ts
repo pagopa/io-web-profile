@@ -23,3 +23,14 @@ const oneIdentityEnvFromCookie = () => {
 
 /** `undefined` means OneIdentity is disabled (legacy login flow) */
 export const getOneIdentityEnv = () => oneIdentityEnvFromBuild() ?? oneIdentityEnvFromCookie();
+
+const ONE_IDENTITY_URLS: Record<OneIdentityEnv, { idps: string; cdn: string }> = {
+  prod: { idps: 'https://oneid.pagopa.it/idps', cdn: 'https://assets.oneid.pagopa.it' },
+  uat: { idps: 'https://uat.oneid.pagopa.it/idps', cdn: 'https://assets.uat.oneid.pagopa.it' },
+};
+
+/** Endpoint returning the SPID Identity Providers list of the given OneIdentity environment */
+export const getOneIdentityIdpsUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].idps;
+
+/** CDN base url used by MISpidSelectOIDialog to resolve the Identity Providers logos */
+export const getOneIdentityCdnBaseUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].cdn;
