@@ -10,7 +10,7 @@ import { commonBackgroundDark } from '../../_utils/styles';
 import { FAQ } from '../../_component/accordion/faqDefault';
 import { SpidDialog } from '../../_component/selectIdp/spidDialog';
 import { SpidLevels } from '../../_model/SpidLevels';
-import { goCIE } from '../../_utils/idps';
+import { redirectToCieLogin } from '../../_utils/cie';
 import { trackEvent } from '../../_utils/mixpanel';
 import { ROUTES } from '../../_utils/routes';
 
@@ -30,7 +30,7 @@ const Init = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_SESSION_EXIT_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    goCIE(SPID_LEVEL, ROUTES.LOGOUT_INIT);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGOUT_INIT);
   };
 
   const handleSPIDLogin = () => {

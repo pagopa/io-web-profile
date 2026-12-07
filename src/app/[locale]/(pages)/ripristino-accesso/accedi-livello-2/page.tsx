@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
-import { goCIE } from '@/app/[locale]/_utils/idps';
+import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
 import useToken from '@/app/[locale]/_hooks/useToken';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
@@ -19,7 +19,7 @@ const Access = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     removeToken();
-    goCIE(SPID_LEVEL, ROUTES.LOGIN_L2);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L2);
   };
 
   const handleSPIDLogin = () => {

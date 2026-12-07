@@ -11,7 +11,7 @@ import { FLOW_PARAMS, getLoginFlow, isBrowser, localeFromStorage } from '../../_
 import { extractToken, parseJwt, userFromJwtToken } from '../../_utils/jwt';
 import { ROUTES } from '../../_utils/routes';
 import { storageLoginInfoOps, storageTokenOps, storageUserOps } from '../../_utils/storage';
-import { goCIE } from '../../_utils/idps';
+import { redirectToCieLogin } from '../../_utils/cie';
 import { checkElevationIntegrity } from '../../_utils/integrity';
 import { trackEvent } from '../../_utils/mixpanel';
 import Loader from '../../_component/loader/loader';
@@ -72,7 +72,7 @@ const Access = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_PROFILE_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    goCIE(SPID_LEVEL, ROUTES.LOGIN);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN);
   };
 
   const handleSPIDLogin = () => {

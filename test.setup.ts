@@ -10,6 +10,15 @@ import '@testing-library/jest-dom/extend-expect';
 import { useRouter } from 'next-intl/client';
 import * as storageUtils from './src/app/[locale]/_utils/storage';
 
+// `_utils/env` validates these when it is imported, so they must be set before any test import
+Object.assign(process.env, {
+  NEXT_PUBLIC_URL_SPID_LOGIN: 'https://api.example/v1/login',
+  NEXT_PUBLIC_SPID_CIE_ENTITY_ID: 'servizicie',
+  NEXT_PUBLIC_ONE_IDENTITY_LOGIN_URL: 'https://api.example/v2/login',
+  NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID:
+    'https://produzione.idserver.servizicie.interno.gov.it/idp/profile/SAML2/POST/SSO',
+});
+
 vi.mock('next-intl/client', () => ({
   useRouter: vi.fn(),
   usePathname: () => vi.fn(),

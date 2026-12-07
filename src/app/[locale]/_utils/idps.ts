@@ -1,7 +1,4 @@
-import { SpidLevels } from '../_model/SpidLevels';
-import { getLoginFlow, isEnvConfigEnabled } from './common';
-import { trackEvent } from './mixpanel';
-import { storageLoginInfoOps } from './storage';
+import { isEnvConfigEnabled } from './common';
 
 export type IdentityProvider = {
   identifier: string;
@@ -122,21 +119,3 @@ export { IDPS };
 
 // TODO remove this temporary flag isIdpKnownafter getSessionsList API is ready in a future version
 export const isIdpKnown = (): boolean => process.env.NEXT_PUBLIC_FEATURE_FLAG === 'true';
-
-export const goCIE = (spidLevel: SpidLevels, page: string) => {
-  storageLoginInfoOps.write({
-    idpId: 'cie',
-    idpName: 'CIE',
-    idpSecurityLevel: spidLevel,
-    loginPage: page,
-  });
-  trackEvent('IO_LOGIN_START', {
-    SPID_IDP_ID: 'cie',
-    SPID_IDP_NAME: 'CIE',
-    Flow: getLoginFlow(storageLoginInfoOps.read()),
-    event_category: 'TECH',
-  });
-  window.location.assign(
-    `${process.env.NEXT_PUBLIC_URL_SPID_LOGIN}?entityID=${process.env.NEXT_PUBLIC_SPID_CIE_ENTITY_ID}&authLevel=Spid${spidLevel.type}&RelayState=ioapp`
-  );
-};

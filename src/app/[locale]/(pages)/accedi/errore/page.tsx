@@ -10,7 +10,7 @@ import { ROUTES } from '../../../_utils/routes';
 import useLocalePush from '@/app/[locale]/_hooks/useLocalePush';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { storageLoginInfoOps } from '@/app/[locale]/_utils/storage';
-import { goCIE } from '@/app/[locale]/_utils/idps';
+import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
 
 const LoginErrorPage = () => {
   const searchParams = useSearchParams();
@@ -124,7 +124,7 @@ const LoginErrorPage = () => {
   const handleRetryLogin = () => {
     if (prevLoginInfo && prevLoginInfo.idpSecurityLevel && prevLoginInfo.idpId) {
       if (prevLoginInfo.idpId === 'cie') {
-        goCIE(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage);
+        redirectToCieLogin(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage);
       } else {
         storageLoginInfoOps.write({
           idpId: prevLoginInfo.idpId,

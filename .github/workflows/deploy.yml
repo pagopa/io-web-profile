@@ -55,6 +55,9 @@ jobs:
           NEXT_PUBLIC_CIE_UAT_LOGIN_ENABLED: 'false'
           NEXT_PUBLIC_IO_FUNCTION_API_BASE_URL: 'https://api.io.pagopa.it'
           NEXT_PUBLIC_VALIDATION_EMAIL: true
+          # OneIdentity
+          NEXT_PUBLIC_ONE_IDENTITY_LOGIN_URL: 'https://api-web.io.pagopa.it/ioweb/auth/v2/login'
+          NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID: 'https://produzione.idserver.servizicie.interno.gov.it/idp/profile/SAML2/POST/SSO'
           # the following mixpanel project token is not a secret in any way.
           # ref -> https://developer.mixpanel.com/reference/project-token
           NEXT_PUBLIC_ANALYTICS_TOKEN: 'cc8f0687d3eeb055a44fff7b779ba535'
