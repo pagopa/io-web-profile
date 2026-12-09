@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { OneIdentityApi } from '../oneIdentityApi';
 
 // retryingFetch is created at module load: mock it before importing the client

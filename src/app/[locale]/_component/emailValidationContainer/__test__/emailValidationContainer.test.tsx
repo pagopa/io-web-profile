@@ -2,7 +2,6 @@ import React from 'react';
 import { fireEvent, screen } from '@testing-library/react';
 import { EmailValidationContainer } from '../emailValidationContainer';
 import { renderWithProviders } from '@/app/[locale]/_utils/test-utils';
-import { vi } from 'vitest';
 
 describe('EmailValidationContainer component', () => {
   const handleClick = vi.fn();

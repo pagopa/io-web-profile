@@ -5,7 +5,7 @@
 
 // Used for __tests__/testing-library.js
 // Learn more: https://github.com/testing-library/jest-dom
-import { vi, type Mock } from 'vitest';
+import type { Mock } from 'vitest';
 import '@testing-library/jest-dom/extend-expect';
 import { useRouter } from 'next-intl/client';
 import * as storageUtils from './src/app/[locale]/_utils/storage';

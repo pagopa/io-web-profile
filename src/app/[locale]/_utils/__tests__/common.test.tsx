@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { storageLocaleOps } from './../storage';
 import { addSpacesEvery3Chars, localeFromStorage, isBrowser } from '../common';
 import * as common from '../common';

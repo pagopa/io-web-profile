@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { ONE_ID_COOKIE, getOneIdentityEnv } from '../oneIdentity';
 
 const setCookie = (value: string) => {
