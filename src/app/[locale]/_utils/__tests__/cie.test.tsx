@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { ONE_ID_COOKIE } from '../oneIdentity';
 import { redirectToCieLogin } from '../cie';
 

@@ -1,4 +1,3 @@
-import { vi } from 'vitest';
 import { getIdpLoginUrl } from '../loginUrl';
 import { ONE_ID_COOKIE } from '../oneIdentity';
 

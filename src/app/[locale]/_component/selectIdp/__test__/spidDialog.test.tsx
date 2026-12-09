@@ -1,5 +1,4 @@
 import { fireEvent, screen } from '@testing-library/react';
-import { vi } from 'vitest';
 import { IDP } from '@pagopa/mui-italia';
 import { storageTokenOps } from '@/app/[locale]/_utils/storage';
 import { renderWithProviders } from '@/app/[locale]/_utils/test-utils';

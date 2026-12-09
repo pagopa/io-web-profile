@@ -1,5 +1,4 @@
 import { SHA256 } from 'crypto-js';
-import { vi } from 'vitest';
 import { redirectToSpidLogin } from '../spid';
 import { trackEvent } from '../mixpanel';
 import {
