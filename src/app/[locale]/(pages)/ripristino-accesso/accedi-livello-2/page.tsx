@@ -73,7 +73,7 @@ const Access = (): React.ReactElement => {
                       width: '100%',
                       height: '50px',
                     }}
-                    onClick={() => handleSPIDLogin()}
+                    onClick={handleSPIDLogin}
                     variant="contained"
                     startIcon={<SpidIcon />}
                   >
@@ -90,7 +90,7 @@ const Access = (): React.ReactElement => {
                     }}
                     variant="contained"
                     startIcon={<CieIcon />}
-                    onClick={() => handleCIELogin()}
+                    onClick={handleCIELogin}
                   >
                     {t('common.logincie')}
                   </Button>
@@ -119,8 +119,8 @@ const Access = (): React.ReactElement => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={SPID_LEVEL}
-        onClose={setOpenDialog}
-        currentPage={ROUTES.LOGIN_L2}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGIN_L2}
       />
     </Grid>
   );

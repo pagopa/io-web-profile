@@ -1,11 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import {
-  storageJweOps,
-  storageMagicLinkOps,
-  storageTokenOps,
-  storageUserOps,
-} from '../_utils/storage';
+import { clearUserSession, storageTokenOps } from '../_utils/storage';
 import { isBrowser } from '../_utils/common';
 
 type Token = {
@@ -30,12 +25,7 @@ const useToken = (): Token => {
     }
   }, [windowAvailable]);
 
-  const removeToken = useCallback(() => {
-    storageTokenOps.delete();
-    storageUserOps.delete();
-    storageMagicLinkOps.delete();
-    storageJweOps.delete();
-  }, []);
+  const removeToken = useCallback(clearUserSession, []);
 
   return {
     token,

@@ -18,7 +18,6 @@ const ExpiredMagicLink = () => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
 
-
   useEffect(() => {
     trackEvent('IO_LOCK_ACCESS_EXPIRED_LINK', { event_category: 'UX', event_type: 'screen_view' });
   }, []);
@@ -105,8 +104,8 @@ const ExpiredMagicLink = () => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={SPID_LEVEL}
-        onClose={setOpenDialog}
-        currentPage={ROUTES.EXPIRED_MAGIC_LINK}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.EXPIRED_MAGIC_LINK}
       />
     </Grid>
   );

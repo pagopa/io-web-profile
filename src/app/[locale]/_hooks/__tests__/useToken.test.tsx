@@ -42,18 +42,10 @@ describe('useToken hook', () => {
     expect(result.current.isTokenValid()).toBe(false);
   });
 
-  test('removeToken should delete token and user data from storage', () => {
-    const deleteTokenSpy = vi.spyOn(storageUtils.storageTokenOps, 'delete');
-    const deleteUserSpy = vi.spyOn(storageUtils.storageUserOps, 'delete');
-
+  test('removeToken should clear the user session from storage', () => {
     const { result } = renderHook(() => useToken());
     result.current.removeToken();
 
-    expect(deleteTokenSpy).toHaveBeenCalled();
-    expect(deleteUserSpy).toHaveBeenCalled();
-
-    // Restore original implementations after the test
-    deleteTokenSpy.mockRestore();
-    deleteUserSpy.mockRestore();
+    expect(storageUtils.clearUserSession).toHaveBeenCalled();
   });
 });

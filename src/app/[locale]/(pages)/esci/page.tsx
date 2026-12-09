@@ -20,7 +20,6 @@ const Init = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
 
-
   useEffect(() => {
     trackEvent('IO_SESSION_EXIT_LOGIN', {
       event_category: 'UX',
@@ -93,8 +92,8 @@ const Init = (): React.ReactElement => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={SPID_LEVEL}
-        onClose={setOpenDialog}
-        currentPage={ROUTES.LOGOUT_INIT}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGOUT_INIT}
       />
     </>
   );

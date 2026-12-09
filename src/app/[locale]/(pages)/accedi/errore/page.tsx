@@ -11,6 +11,7 @@ import useLocalePush from '@/app/[locale]/_hooks/useLocalePush';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { storageLoginInfoOps } from '@/app/[locale]/_utils/storage';
 import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
+import { getIdpLoginUrl } from '@/app/[locale]/_utils/loginUrl';
 
 const LoginErrorPage = () => {
   const searchParams = useSearchParams();
@@ -133,7 +134,7 @@ const LoginErrorPage = () => {
           loginPage: prevLoginInfo.loginPage,
         });
         window.location.assign(
-          `${process.env.NEXT_PUBLIC_URL_SPID_LOGIN}?entityID=${prevLoginInfo.idpId}&authLevel=Spid${prevLoginInfo.idpSecurityLevel.type}&RelayState=ioapp`
+          getIdpLoginUrl({ idp: prevLoginInfo.idpId, spidLevel: prevLoginInfo.idpSecurityLevel })
         );
       }
     } else {
@@ -205,12 +206,12 @@ const LoginErrorPage = () => {
             ) : (
               <Grid item xs={12} container justifyContent="center">
                 <Grid item xs={6} justifySelf="center" pr={3}>
-                  <Button variant="outlined" onClick={() => handleCancelBtn()}>
+                  <Button variant="outlined" onClick={handleCancelBtn}>
                     {t('common.close')}
                   </Button>
                 </Grid>
                 <Grid item xs={6} justifySelf="center">
-                  <Button onClick={() => handleRetryLogin()} variant="contained">
+                  <Button onClick={handleRetryLogin} variant="contained">
                     {t('error.retry')}
                   </Button>
                 </Grid>

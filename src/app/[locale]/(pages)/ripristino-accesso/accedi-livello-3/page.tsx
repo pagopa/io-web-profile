@@ -14,7 +14,7 @@ const SPID_LEVEL: SpidLevels = { type: 'L3' };
 
 const Access = (): React.ReactElement => {
   const t = useTranslations('ioesco');
-  const [openDialog, setOpenDialog] = useState<boolean>(false);
+  const [openDialog, setOpenDialog] = useState(false);
 
   const handleCIELogin = () => {
     trackEvent('IO_PROFILE_UNLOCK_ACCESS_L3_CIE', {
@@ -136,8 +136,8 @@ const Access = (): React.ReactElement => {
       <SpidDialog
         isOpen={openDialog}
         spidLevel={SPID_LEVEL}
-        onClose={setOpenDialog}
-        currentPage={ROUTES.LOGIN_L3}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGIN_L3}
       />
     </Grid>
   );

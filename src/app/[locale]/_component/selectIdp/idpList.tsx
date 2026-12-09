@@ -1,71 +1,14 @@
 import { Button, Grid, Icon } from '@mui/material';
-import { SHA256 } from 'crypto-js';
-import useLogin from '../../_hooks/useLogin';
-import { IDPS, IdentityProvider } from '../../_utils/idps';
+import { IDPS } from '../../_utils/idps';
+import { redirectToSpidLogin } from '../../_utils/spid';
 import { SpidLevels } from '../../_model/SpidLevels';
 
-import { storageLoginInfoOps, storagePrivilegeOps, storageTokenOps } from '../../_utils/storage';
-import { userFromJwtToken } from '../../_utils/jwt';
-import { trackEvent } from '../../_utils/mixpanel';
-import { getLoginFlow, isBrowser } from '../../_utils/common';
-import useToken from '../../_hooks/useToken';
-
-type IdpList = {
+type IdpListProps = {
   spidLevel: SpidLevels;
   loginPage: string;
 };
 
-export function IdpList({ spidLevel, loginPage }: IdpList) {
-  const { userLogged } = useLogin();
-  const { removeToken } = useToken();
-  const token = storageTokenOps.read();
-  const taxCode = token ? userFromJwtToken(storageTokenOps.read()).taxCode : undefined;
-
-  const savePrivilegesData = () => {
-    if (taxCode) {
-      storagePrivilegeOps.write({
-        previousSecurityLevel: userLogged?.spidLevel || undefined,
-        identity: SHA256(taxCode).toString(),
-      });
-    }
-  };
-
-  const getSPID = (IDP: IdentityProvider, page: string) => {
-    storageLoginInfoOps.write({
-      idpId: IDP.entityId,
-      idpName: IDP.name,
-      idpSecurityLevel: spidLevel,
-      loginPage: page,
-    });
-    savePrivilegesData();
-    if (spidLevel.type === 'L1') {
-      trackEvent('IO_SESSION_EXIT_LOGIN_IDP_SELECTED', {
-        event_category: 'UX',
-        event_type: 'action',
-      });
-    } else {
-      trackEvent('IO_PROFILE_LOGIN_IDP_SELECTED', {
-        SPID_IDP_ID: IDP.entityId,
-        SPID_IDP_NAME: IDP.name,
-        event_category: 'UX',
-        event_type: 'action',
-      });
-    }
-
-    trackEvent('IO_LOGIN_START', {
-      SPID_IDP_ID: IDP.entityId,
-      SPID_IDP_NAME: IDP.name,
-      Flow: getLoginFlow(storageLoginInfoOps.read()),
-      event_category: 'TECH',
-    });
-    removeToken();
-    if (isBrowser()) {
-      window.location.assign(
-        `${process.env.NEXT_PUBLIC_URL_SPID_LOGIN}?entityID=${IDP.entityId}&authLevel=Spid${spidLevel.type}&RelayState=ioapp`
-      );
-    }
-  };
-
+export function IdpList({ spidLevel, loginPage }: IdpListProps) {
   return (
     <>
       <Grid item maxWidth={375}>
@@ -80,7 +23,7 @@ export function IdpList({ spidLevel, loginPage }: IdpList) {
               sx={{ minWidth: '100px' }}
             >
               <Button
-                onClick={() => getSPID(IDP, loginPage)}
+                onClick={() => redirectToSpidLogin(IDP.entityId, IDP.name, spidLevel, loginPage)}
                 sx={{ backgroundColor: 'background.default', alignItems: 'center' }}
                 aria-label={IDP.name}
                 id={IDP.entityId}

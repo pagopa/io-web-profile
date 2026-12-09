@@ -1,5 +1,14 @@
+import { vi } from 'vitest';
 import { storageOpsBuilder } from '../storage-utils'; // Update the path to point to your actual module
 import { User } from '../../_model/User'; // Update the path to point to your actual User model
+import {
+  clearUserSession,
+  storageJweOps,
+  storageLocaleOps,
+  storageMagicLinkOps,
+  storageTokenOps,
+  storageUserOps,
+} from '../storage';
 
 describe('Storage Utils', () => {
   const mockUser: User = {
@@ -54,5 +63,22 @@ describe('Storage Utils', () => {
     localeOps.delete();
     const deletedLocale = localeOps.read();
     expect(deletedLocale).toBeUndefined();
+  });
+
+  test('clearUserSession removes only the user session data', () => {
+    vi.mocked(storageTokenOps.read).mockRestore();
+    storageTokenOps.write('test-token');
+    storageUserOps.write(mockUser);
+    storageJweOps.write('test-jwe');
+    storageMagicLinkOps.write({ value: true });
+    storageLocaleOps.write('it');
+
+    clearUserSession();
+
+    expect(storageTokenOps.read()).toBeUndefined();
+    expect(storageUserOps.read()).toBeUndefined();
+    expect(storageJweOps.read()).toBeUndefined();
+    expect(storageMagicLinkOps.read()).toBeUndefined();
+    expect(storageLocaleOps.read()).toBe('it');
   });
 });

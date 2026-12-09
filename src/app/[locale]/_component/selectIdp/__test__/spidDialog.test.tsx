@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { vi } from 'vitest';
 import { IDP } from '@pagopa/mui-italia';
+import { storageTokenOps } from '@/app/[locale]/_utils/storage';
 import { renderWithProviders } from '@/app/[locale]/_utils/test-utils';
 import useGetIdps from '../../../_hooks/useGetIdps';
 import useOneIdentityEnv from '../../../_hooks/useOneIdentityEnv';
@@ -32,13 +33,33 @@ const IDPS: IDP[] = [
 
 const renderSpidDialog = (isOpen = true, onClose = vi.fn()) =>
   renderWithProviders(
-    <SpidDialog isOpen={isOpen} spidLevel={{ type: 'L2' }} onClose={onClose} currentPage="/accedi/" />
+    <SpidDialog
+      isOpen={isOpen}
+      spidLevel={{ type: 'L2' }}
+      onClose={onClose}
+      loginPage="/accedi/"
+    />
   );
 
 beforeEach(() => {
   useOneIdentityEnvMock.mockReset();
   useGetIdpsMock.mockReset();
   useGetIdpsMock.mockReturnValue({ idps: [], loading: true, error: false });
+});
+
+const assignMock = vi.fn();
+
+beforeEach(() => {
+  assignMock.mockReset();
+  // test.setup mocks a token that is not a valid jwt: here the user is not logged
+  vi.spyOn(storageTokenOps, 'read').mockReturnValue('');
+  vi.stubGlobal('location', { ...window.location, assign: assignMock });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  sessionStorage.clear();
 });
 
 describe('SpidDialog', () => {
@@ -51,7 +72,7 @@ describe('SpidDialog', () => {
 
       expect(screen.getByTestId('legacy-select-idp')).toBeInTheDocument();
       expect(SelectIdpMock).toHaveBeenLastCalledWith(
-        { isOpen: true, spidLevel: { type: 'L2' }, onClose, currentPage: '/accedi/' },
+        { isOpen: true, spidLevel: { type: 'L2' }, onClose, loginPage: '/accedi/' },
         expect.anything()
       );
       expect(useGetIdpsMock).not.toHaveBeenCalled();
@@ -91,6 +112,18 @@ describe('SpidDialog', () => {
       expect(screen.queryByTestId('legacy-select-idp')).not.toBeInTheDocument();
     });
 
+    test('starts the OneIdentity login with the selected Identity Provider', async () => {
+      vi.stubEnv('NEXT_PUBLIC_ONE_IDENTITY_ENV', 'uat');
+      useGetIdpsMock.mockReturnValue({ idps: IDPS, loading: false, error: false });
+
+      await renderSpidDialog();
+      fireEvent.click(screen.getByLabelText('Poste ID'));
+
+      expect(assignMock).toHaveBeenCalledWith(
+        'https://api.example/v2/login?env=UAT&min_auth_level=SpidL2&idp=https%3A%2F%2Fposteid.poste.it'
+      );
+    });
+
     test('shows the error state when the list cannot be loaded', async () => {
       useGetIdpsMock.mockReturnValue({ idps: [], loading: false, error: true });
 
@@ -105,7 +138,7 @@ describe('SpidDialog', () => {
       await renderSpidDialog(true, onClose);
       fireEvent.click(screen.getByRole('button', { name: 'Chiudi' }));
 
-      expect(onClose).toHaveBeenCalledWith(false);
+      expect(onClose).toHaveBeenCalled();
     });
   });
 });

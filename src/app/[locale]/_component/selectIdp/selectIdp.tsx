@@ -6,11 +6,11 @@ import { IdpList } from './idpList';
 type SelectIdpProps = {
   isOpen: boolean;
   spidLevel: SpidLevels;
-  onClose: (open: boolean) => void;
-  currentPage: string;
+  onClose: () => void;
+  loginPage: string;
 };
 
-export function SelectIdp({ isOpen, spidLevel, onClose, currentPage }: SelectIdpProps) {
+export function SelectIdp({ isOpen, spidLevel, onClose, loginPage }: SelectIdpProps) {
   return (
     <Dialog open={isOpen}>
       <Typography
@@ -25,9 +25,9 @@ export function SelectIdp({ isOpen, spidLevel, onClose, currentPage }: SelectIdp
       >
         {'Scegli il tuo Identity Provider'}
       </Typography>
-      <IdpList spidLevel={spidLevel} loginPage={currentPage} />
+      <IdpList spidLevel={spidLevel} loginPage={loginPage} />
       <Box p={4}>
-        <Button onClick={() => onClose(false)} fullWidth variant="outlined">
+        <Button onClick={onClose} fullWidth variant="outlined">
           Annulla
         </Button>
       </Box>
