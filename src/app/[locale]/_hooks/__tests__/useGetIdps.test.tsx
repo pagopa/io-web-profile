@@ -1,6 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Result, err, ok } from 'neverthrow';
-import { vi } from 'vitest';
 import { IDP } from '@pagopa/mui-italia';
 import { OneIdentityApi } from '@/api/oneIdentityApi';
 import useGetIdps from '../useGetIdps';

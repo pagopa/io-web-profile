@@ -1,4 +1,3 @@
-import { test, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import useToken from '../useToken';
 import * as storageUtils from '../../_utils/storage';

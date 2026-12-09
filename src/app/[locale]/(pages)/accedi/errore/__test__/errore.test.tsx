@@ -1,4 +1,3 @@
-import { test, vi } from 'vitest';
 import * as nav from 'next/navigation';
 import { fireEvent, screen } from '@testing-library/react';
 import LoginErrorPage from '../page';

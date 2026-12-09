@@ -1,4 +1,4 @@
-import { test, vi, type Mock } from 'vitest';
+import type { Mock } from 'vitest';
 import { useSearchParams } from 'next/navigation';
 import { screen } from '@testing-library/react';
 import * as it from '../../../../../dictionaries/it.json';
