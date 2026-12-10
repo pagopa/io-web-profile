@@ -10,7 +10,9 @@ import { ROUTES } from '../../../_utils/routes';
 import useLocalePush from '@/app/[locale]/_hooks/useLocalePush';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { storageLoginInfoOps } from '@/app/[locale]/_utils/storage';
-import { goCIE } from '@/app/[locale]/_utils/idps';
+import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
+import { getIdpLoginUrl } from '@/app/[locale]/_utils/loginUrl';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
 
 const LoginErrorPage = () => {
   const searchParams = useSearchParams();
@@ -122,22 +124,27 @@ const LoginErrorPage = () => {
   };
 
   const handleRetryLogin = () => {
-    if (prevLoginInfo && prevLoginInfo.idpSecurityLevel && prevLoginInfo.idpId) {
-      if (prevLoginInfo.idpId === 'cie') {
-        goCIE(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage);
-      } else {
-        storageLoginInfoOps.write({
-          idpId: prevLoginInfo.idpId,
-          idpName: prevLoginInfo.idpName,
-          idpSecurityLevel: prevLoginInfo.idpSecurityLevel,
-          loginPage: prevLoginInfo.loginPage,
-        });
-        window.location.assign(
-          `${process.env.NEXT_PUBLIC_URL_SPID_LOGIN}?entityID=${prevLoginInfo.idpId}&authLevel=Spid${prevLoginInfo.idpSecurityLevel.type}&RelayState=ioapp`
-        );
-      }
-    } else {
+    if (!prevLoginInfo?.idpSecurityLevel || !prevLoginInfo.idpId) {
       pushWithLocale(ROUTES.LOGIN);
+      return;
+    }
+
+    const { idpId, idpSecurityLevel, loginPage, oneIdentityEnv } = prevLoginInfo;
+
+    // the IdP saved in the login info is valid only for the OneIdentity env (or legacy login)
+    // used by the previous attempt: if it changed in the meantime the login must start over
+    if (oneIdentityEnv !== getOneIdentityEnv()) {
+      pushWithLocale(ROUTES.LOGIN);
+      return;
+    }
+
+    if (idpId === 'cie') {
+      redirectToCieLogin(idpSecurityLevel, loginPage, oneIdentityEnv);
+    } else {
+      storageLoginInfoOps.write(prevLoginInfo);
+      window.location.assign(
+        getIdpLoginUrl({ idp: idpId, spidLevel: idpSecurityLevel, oneIdentityEnv })
+      );
     }
   };
 
@@ -205,12 +212,12 @@ const LoginErrorPage = () => {
             ) : (
               <Grid item xs={12} container justifyContent="center">
                 <Grid item xs={6} justifySelf="center" pr={3}>
-                  <Button variant="outlined" onClick={() => handleCancelBtn()}>
+                  <Button variant="outlined" onClick={handleCancelBtn}>
                     {t('common.close')}
                   </Button>
                 </Grid>
                 <Grid item xs={6} justifySelf="center">
-                  <Button onClick={() => handleRetryLogin()} variant="contained">
+                  <Button onClick={handleRetryLogin} variant="contained">
                     {t('error.retry')}
                   </Button>
                 </Grid>

@@ -22,3 +22,11 @@ export const storagePrivilegeOps = storageOpsBuilder<Privilege>(
 export const storageLoginInfoOps = storageOpsBuilder<LoginInfo>('loginInfo', 'object', true);
 /** This object contain a complete set of operations related to addressing cases where the user attempts to login using magic-link */
 export const storageMagicLinkOps = storageOpsBuilder<MagicLink>('magicLink', 'object', true);
+
+/** Removes from the storage the data of the logged user session */
+export const clearUserSession = () => {
+  storageTokenOps.delete();
+  storageUserOps.delete();
+  storageMagicLinkOps.delete();
+  storageJweOps.delete();
+};

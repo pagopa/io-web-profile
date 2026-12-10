@@ -4,25 +4,25 @@ import { CieIcon } from '@pagopa/mui-italia/icons/CieIcon';
 import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { SpidLevels } from '../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../_model/SpidLevels';
 import { SpidDialog } from '../../_component/selectIdp/spidDialog';
 import useLocalePush from '../../_hooks/useLocalePush';
 import { FLOW_PARAMS, getLoginFlow, isBrowser, localeFromStorage } from '../../_utils/common';
 import { extractToken, parseJwt, userFromJwtToken } from '../../_utils/jwt';
 import { ROUTES } from '../../_utils/routes';
 import { storageLoginInfoOps, storageTokenOps, storageUserOps } from '../../_utils/storage';
-import { goCIE } from '../../_utils/idps';
+import { redirectToCieLogin } from '../../_utils/cie';
+import { getOneIdentityEnv } from '../../_utils/oneIdentity';
 import { checkElevationIntegrity } from '../../_utils/integrity';
 import { trackEvent } from '../../_utils/mixpanel';
 import Loader from '../../_component/loader/loader';
+
+const SPID_LEVEL: SpidLevels = { type: 'L2' };
 
 const Access = (): React.ReactElement => {
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const t = useTranslations('ioesco');
   const pushWithLocale = useLocalePush();
-  const spidLevel: SpidLevels = {
-    type: 'L2',
-  };
 
   const token = isBrowser() ? extractToken() : undefined;
   const userFromToken = token && parseJwt(token) ? userFromJwtToken(token) : undefined;
@@ -73,7 +73,7 @@ const Access = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_PROFILE_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    goCIE(spidLevel, ROUTES.LOGIN);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {
@@ -132,7 +132,7 @@ const Access = (): React.ReactElement => {
                       width: '100%',
                       height: '50px',
                     }}
-                    onClick={() => handleSPIDLogin()}
+                    onClick={handleSPIDLogin}
                     variant="contained"
                     startIcon={<SpidIcon />}
                   >
@@ -149,7 +149,7 @@ const Access = (): React.ReactElement => {
                     }}
                     variant="contained"
                     startIcon={<CieIcon />}
-                    onClick={() => handleCIELogin()}
+                    onClick={handleCIELogin}
                   >
                     {t('common.logincie')}
                   </Button>
@@ -221,11 +221,9 @@ const Access = (): React.ReactElement => {
       </Grid>
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
-        onClose={opn => {
-          setOpenDialog(opn);
-        }}
-        currentPage={ROUTES.LOGIN}
+        spidLevel={SPID_LEVEL}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGIN}
       />
     </Grid>
   );

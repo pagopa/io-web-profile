@@ -5,9 +5,29 @@ import { pushMock } from '../../../../../../../test.setup';
 import * as it from '../../../../../../dictionaries/it.json';
 import { renderWithProviders } from '@/app/[locale]/_utils/test-utils';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
+import { storageLoginInfoOps } from '@/app/[locale]/_utils/storage';
 
 const searchParamsSpy = vi.spyOn(nav, 'useSearchParams');
 vi.mock('next/navigation');
+vi.mock('@/app/[locale]/_utils/oneIdentity', async () => ({
+  ...(await vi.importActual('@/app/[locale]/_utils/oneIdentity')),
+  getOneIdentityEnv: vi.fn(),
+}));
+
+const assignMock = vi.fn();
+
+const prevLoginInfo = {
+  idpId: 'posteid',
+  idpName: 'Poste ID',
+  idpSecurityLevel: { type: 'L2' as const },
+  loginPage: ROUTES.LOGIN_L2,
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.mocked(getOneIdentityEnv).mockReset();
+});
 
 const setReturnCode = (ret: string | null) =>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -79,4 +99,39 @@ describe('test suite for access error', () => {
     fireEvent.click(retryBtn);
     expect(pushMock).toHaveBeenCalledWith(ROUTES.LOGIN, { locale: 'it' });
   });
+
+  test('retries the login with the same OneIdentity env of the previous attempt', async () => {
+    vi.stubGlobal('location', { ...window.location, assign: assignMock });
+    vi.mocked(getOneIdentityEnv).mockReturnValue('uat');
+    storageLoginInfoOps.write({ ...prevLoginInfo, oneIdentityEnv: 'uat' });
+    setReturnCode(null);
+    await renderWithProviders(<LoginErrorPage />);
+
+    fireEvent.click(screen.getByText(it.ioesco.error.retry));
+
+    expect(assignMock).toHaveBeenCalledWith(
+      'https://api.example/v2/login?env=UAT&min_auth_level=SpidL2&idp=posteid'
+    );
+    expect(pushMock).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['OneIdentity has been disabled', undefined, 'uat'],
+    ['OneIdentity has been enabled', 'uat', undefined],
+    ['the OneIdentity env has changed', 'prod', 'uat'],
+  ] as const)(
+    'restarts the login when %s',
+    async (_, currentEnv, prevOneIdentityEnv) => {
+      vi.stubGlobal('location', { ...window.location, assign: assignMock });
+      vi.mocked(getOneIdentityEnv).mockReturnValue(currentEnv);
+      storageLoginInfoOps.write({ ...prevLoginInfo, oneIdentityEnv: prevOneIdentityEnv });
+      setReturnCode(null);
+      await renderWithProviders(<LoginErrorPage />);
+
+      fireEvent.click(screen.getByText(it.ioesco.error.retry));
+
+      expect(pushMock).toHaveBeenCalledWith(ROUTES.LOGIN, { locale: 'it' });
+      expect(assignMock).not.toHaveBeenCalled();
+    }
+  );
 });

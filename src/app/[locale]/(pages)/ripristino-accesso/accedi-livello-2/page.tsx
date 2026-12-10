@@ -4,23 +4,23 @@ import { CieIcon } from '@pagopa/mui-italia/icons/CieIcon';
 import { SpidIcon } from '@pagopa/mui-italia/icons/SpidIcon';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SpidLevels } from '../../../_component/selectIdp/idpList';
+import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
-import { goCIE } from '@/app/[locale]/_utils/idps';
+import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
 import useToken from '@/app/[locale]/_hooks/useToken';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
+
+const SPID_LEVEL: SpidLevels = { type: 'L2' };
 
 const Access = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const { removeToken } = useToken();
   const [openDialog, setOpenDialog] = useState<boolean>(false);
-  const spidLevel: SpidLevels = {
-    type: 'L2',
-  };
 
   const handleCIELogin = () => {
     removeToken();
-    goCIE(spidLevel, ROUTES.LOGIN_L2);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L2, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {
@@ -74,7 +74,7 @@ const Access = (): React.ReactElement => {
                       width: '100%',
                       height: '50px',
                     }}
-                    onClick={() => handleSPIDLogin()}
+                    onClick={handleSPIDLogin}
                     variant="contained"
                     startIcon={<SpidIcon />}
                   >
@@ -91,7 +91,7 @@ const Access = (): React.ReactElement => {
                     }}
                     variant="contained"
                     startIcon={<CieIcon />}
-                    onClick={() => handleCIELogin()}
+                    onClick={handleCIELogin}
                   >
                     {t('common.logincie')}
                   </Button>
@@ -119,11 +119,9 @@ const Access = (): React.ReactElement => {
 
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
-        onClose={opn => {
-          setOpenDialog(opn);
-        }}
-        currentPage={ROUTES.LOGIN_L2}
+        spidLevel={SPID_LEVEL}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGIN_L2}
       />
     </Grid>
   );

@@ -9,18 +9,17 @@ import { Introduction } from '../../_component/introduction/introduction';
 import { commonBackgroundDark } from '../../_utils/styles';
 import { FAQ } from '../../_component/accordion/faqDefault';
 import { SpidDialog } from '../../_component/selectIdp/spidDialog';
-import { SpidLevels } from '../../_component/selectIdp/idpList';
-import { goCIE } from '../../_utils/idps';
+import { SpidLevels } from '../../_model/SpidLevels';
+import { redirectToCieLogin } from '../../_utils/cie';
 import { trackEvent } from '../../_utils/mixpanel';
 import { ROUTES } from '../../_utils/routes';
+import { getOneIdentityEnv } from '../../_utils/oneIdentity';
+
+const SPID_LEVEL: SpidLevels = { type: 'L1' };
 
 const Init = (): React.ReactElement => {
   const t = useTranslations('ioesco');
   const [openDialog, setOpenDialog] = useState<boolean>(false);
-
-  const spidLevel: SpidLevels = {
-    type: 'L1',
-  };
 
   useEffect(() => {
     trackEvent('IO_SESSION_EXIT_LOGIN', {
@@ -31,7 +30,7 @@ const Init = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_SESSION_EXIT_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    goCIE(spidLevel, ROUTES.LOGOUT_INIT);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGOUT_INIT, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {
@@ -93,9 +92,9 @@ const Init = (): React.ReactElement => {
       <FAQ />
       <SpidDialog
         isOpen={openDialog}
-        spidLevel={spidLevel}
-        onClose={setOpenDialog}
-        currentPage={ROUTES.LOGOUT_INIT}
+        spidLevel={SPID_LEVEL}
+        onClose={() => setOpenDialog(false)}
+        loginPage={ROUTES.LOGOUT_INIT}
       />
     </>
   );
