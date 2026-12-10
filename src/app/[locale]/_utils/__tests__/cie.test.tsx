@@ -1,4 +1,5 @@
 import { redirectToCieLogin } from '../cie';
+import { storageLoginInfoOps } from '../storage';
 
 const assignMock = vi.fn();
 
@@ -24,6 +25,8 @@ describe('redirectToCieLogin', () => {
     ['prod', 'https://cie-prod.example/idp'],
   ] as const)('uses the OneIdentity login with the "%s" CIE IdP', (oneIdentityEnv, cieEntityId) => {
     redirectToCieLogin({ type: 'L2' }, '/accedi/', oneIdentityEnv);
+
+    expect(storageLoginInfoOps.read()).toEqual(expect.objectContaining({ oneIdentityEnv }));
 
     expect(assignMock).toHaveBeenCalledWith(
       `https://api.example/v2/login?env=${oneIdentityEnv.toUpperCase()}&min_auth_level=SpidL2&idp=${encodeURIComponent(

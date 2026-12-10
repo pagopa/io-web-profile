@@ -124,27 +124,27 @@ const LoginErrorPage = () => {
   };
 
   const handleRetryLogin = () => {
-    if (prevLoginInfo && prevLoginInfo.idpSecurityLevel && prevLoginInfo.idpId) {
-      const oneIdentityEnv = getOneIdentityEnv();
-      if (prevLoginInfo.idpId === 'cie') {
-        redirectToCieLogin(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage, oneIdentityEnv);
-      } else {
-        storageLoginInfoOps.write({
-          idpId: prevLoginInfo.idpId,
-          idpName: prevLoginInfo.idpName,
-          idpSecurityLevel: prevLoginInfo.idpSecurityLevel,
-          loginPage: prevLoginInfo.loginPage,
-        });
-        window.location.assign(
-          getIdpLoginUrl({
-            idp: prevLoginInfo.idpId,
-            spidLevel: prevLoginInfo.idpSecurityLevel,
-            oneIdentityEnv,
-          })
-        );
-      }
-    } else {
+    if (!prevLoginInfo?.idpSecurityLevel || !prevLoginInfo.idpId) {
       pushWithLocale(ROUTES.LOGIN);
+      return;
+    }
+
+    const { idpId, idpSecurityLevel, loginPage, oneIdentityEnv } = prevLoginInfo;
+
+    // the IdP saved in the login info is valid only for the OneIdentity env (or legacy login)
+    // used by the previous attempt: if it changed in the meantime the login must start over
+    if (oneIdentityEnv !== getOneIdentityEnv()) {
+      pushWithLocale(ROUTES.LOGIN);
+      return;
+    }
+
+    if (idpId === 'cie') {
+      redirectToCieLogin(idpSecurityLevel, loginPage, oneIdentityEnv);
+    } else {
+      storageLoginInfoOps.write(prevLoginInfo);
+      window.location.assign(
+        getIdpLoginUrl({ idp: idpId, spidLevel: idpSecurityLevel, oneIdentityEnv })
+      );
     }
   };
 

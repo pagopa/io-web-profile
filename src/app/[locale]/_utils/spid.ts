@@ -40,6 +40,7 @@ export const redirectToSpidLogin = (
     idpName: name,
     idpSecurityLevel: spidLevel,
     loginPage,
+    oneIdentityEnv,
   };
   storageLoginInfoOps.write(loginInfo);
 

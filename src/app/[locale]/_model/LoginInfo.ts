@@ -1,3 +1,4 @@
+import { OneIdentityEnv } from '../_utils/oneIdentity';
 import { SpidLevels } from './SpidLevels';
 
 export type LoginInfo = {
@@ -5,4 +6,5 @@ export type LoginInfo = {
   idpId: string;
   idpName: string;
   loginPage: string;
+  oneIdentityEnv?: OneIdentityEnv;
 };

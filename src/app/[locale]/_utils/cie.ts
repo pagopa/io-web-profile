@@ -26,6 +26,7 @@ export const redirectToCieLogin = (
     idpName: 'CIE',
     idpSecurityLevel: spidLevel,
     loginPage,
+    oneIdentityEnv,
   };
   storageLoginInfoOps.write(loginInfo);
 

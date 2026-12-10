@@ -68,6 +68,8 @@ describe('redirectToSpidLogin', () => {
   test('redirects to the OneIdentity login when an env is given', () => {
     redirectToSpidLogin('posteid', 'Poste ID', { type: 'L2' }, ROUTES.LOGIN_L2, 'uat');
 
+    expect(storageLoginInfoOps.read()).toEqual(expect.objectContaining({ oneIdentityEnv: 'uat' }));
+
     expect(assignMock).toHaveBeenCalledWith(
       'https://api.example/v2/login?env=UAT&min_auth_level=SpidL2&idp=posteid'
     );
