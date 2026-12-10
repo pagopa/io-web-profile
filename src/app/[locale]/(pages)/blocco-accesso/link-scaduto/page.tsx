@@ -9,6 +9,7 @@ import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import Timeout from '../../../_icons/timeout';
 import { COMMON_PADDING_HERO } from '../../../_utils/styles';
 import { redirectToCieLogin } from '../../../_utils/cie';
+import { getOneIdentityEnv } from '../../../_utils/oneIdentity';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
@@ -92,7 +93,9 @@ const ExpiredMagicLink = () => {
                 variant="contained"
                 fullWidth
                 startIcon={<CieIcon />}
-                onClick={() => redirectToCieLogin(SPID_LEVEL, ROUTES.EXPIRED_MAGIC_LINK)}
+                onClick={() =>
+                  redirectToCieLogin(SPID_LEVEL, ROUTES.EXPIRED_MAGIC_LINK, getOneIdentityEnv())
+                }
               >
                 {t('common.logincie')}
               </Button>

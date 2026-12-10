@@ -3,18 +3,23 @@ import { getLoginFlow } from './common';
 import { env } from './env';
 import { trackEvent } from './mixpanel';
 import { getIdpLoginUrl } from './loginUrl';
-import { getOneIdentityCieEntityId, getOneIdentityEnv } from './oneIdentity';
+import { getOneIdentityCieEntityId, OneIdentityEnv } from './oneIdentity';
 import { storageLoginInfoOps } from './storage';
 
-const getCieEntityId = () => {
-  const oneIdentityEnv = getOneIdentityEnv();
-  return oneIdentityEnv
+export const redirectToCieLogin = (
+  spidLevel: SpidLevels,
+  loginPage: string,
+  oneIdentityEnv?: OneIdentityEnv
+) => {
+  const entityId = oneIdentityEnv
     ? getOneIdentityCieEntityId(oneIdentityEnv)
     : env.NEXT_PUBLIC_SPID_CIE_ENTITY_ID;
-};
 
-export const redirectToCieLogin = (spidLevel: SpidLevels, loginPage: string) => {
-  const loginUrl = getIdpLoginUrl({ idp: getCieEntityId(), spidLevel });
+  const loginUrl = getIdpLoginUrl({
+    idp: entityId,
+    spidLevel,
+    oneIdentityEnv,
+  });
 
   const loginInfo = {
     idpId: 'cie',

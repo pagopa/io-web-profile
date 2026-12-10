@@ -37,8 +37,8 @@ const OneIdentitySpidDialog = ({
 
   const handleSelectIDP = useCallback(
     ({ entityID, friendlyName }: IDP) =>
-      redirectToSpidLogin(entityID, friendlyName, spidLevel, loginPage),
-    [spidLevel, loginPage]
+      redirectToSpidLogin(entityID, friendlyName, spidLevel, loginPage, env),
+    [spidLevel, loginPage, env]
   );
 
   return (

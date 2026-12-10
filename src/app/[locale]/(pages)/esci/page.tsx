@@ -13,6 +13,7 @@ import { SpidLevels } from '../../_model/SpidLevels';
 import { redirectToCieLogin } from '../../_utils/cie';
 import { trackEvent } from '../../_utils/mixpanel';
 import { ROUTES } from '../../_utils/routes';
+import { getOneIdentityEnv } from '../../_utils/oneIdentity';
 
 const SPID_LEVEL: SpidLevels = { type: 'L1' };
 
@@ -29,7 +30,7 @@ const Init = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     trackEvent('IO_SESSION_EXIT_LOGIN_CIE', { event_category: 'UX', event_type: 'action' });
-    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGOUT_INIT);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGOUT_INIT, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {

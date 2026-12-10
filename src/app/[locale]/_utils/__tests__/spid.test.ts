@@ -65,6 +65,14 @@ describe('redirectToSpidLogin', () => {
     );
   });
 
+  test('redirects to the OneIdentity login when an env is given', () => {
+    redirectToSpidLogin('posteid', 'Poste ID', { type: 'L2' }, ROUTES.LOGIN_L2, 'uat');
+
+    expect(assignMock).toHaveBeenCalledWith(
+      'https://api.example/v2/login?env=UAT&min_auth_level=SpidL2&idp=posteid'
+    );
+  });
+
   test('tracks the session exit event for the L1 login', () => {
     redirectToSpidLogin('posteid', 'Poste ID', { type: 'L1' }, ROUTES.LOGOUT_INIT);
 

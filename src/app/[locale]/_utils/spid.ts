@@ -11,6 +11,7 @@ import {
   storageTokenOps,
   storageUserOps,
 } from './storage';
+import { OneIdentityEnv } from './oneIdentity';
 
 /**
  * Starts the SPID login with the selected IdP: builds the login url (OneIdentity or legacy),
@@ -20,9 +21,10 @@ export const redirectToSpidLogin = (
   entityId: string,
   name: string,
   spidLevel: SpidLevels,
-  loginPage: string
+  loginPage: string,
+  oneIdentityEnv?: OneIdentityEnv
 ) => {
-  const loginUrl = getIdpLoginUrl({ idp: entityId, spidLevel });
+  const loginUrl = getIdpLoginUrl({ idp: entityId, spidLevel, oneIdentityEnv });
 
   const token = storageTokenOps.read();
   const taxCode = token ? userFromJwtToken(token)?.taxCode : undefined;

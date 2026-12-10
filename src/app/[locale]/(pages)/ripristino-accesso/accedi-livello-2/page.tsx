@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { SpidLevels } from '../../../_model/SpidLevels';
 import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
 import useToken from '@/app/[locale]/_hooks/useToken';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
 
@@ -19,7 +20,7 @@ const Access = (): React.ReactElement => {
 
   const handleCIELogin = () => {
     removeToken();
-    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L2);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L2, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {

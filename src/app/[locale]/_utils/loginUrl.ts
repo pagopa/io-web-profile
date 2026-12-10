@@ -1,16 +1,16 @@
 import { SpidLevels } from '../_model/SpidLevels';
 import { env } from './env';
-import { getOneIdentityEnv } from './oneIdentity';
+import { OneIdentityEnv } from './oneIdentity';
 
 type IdpLoginParams = {
   /** `entityID` of the Identity Provider */
   idp: string;
   spidLevel: SpidLevels;
+  oneIdentityEnv?: OneIdentityEnv;
 };
 
 /** Url that starts the login with the given IdP: OneIdentity (v2) when enabled, legacy otherwise */
-export const getIdpLoginUrl = ({ idp, spidLevel }: IdpLoginParams): string => {
-  const oneIdentityEnv = getOneIdentityEnv();
+export const getIdpLoginUrl = ({ idp, spidLevel, oneIdentityEnv }: IdpLoginParams): string => {
   const minAuthLevel = `Spid${spidLevel.type}`;
 
   const { endpoint, params } = oneIdentityEnv

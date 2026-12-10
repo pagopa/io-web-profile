@@ -9,6 +9,7 @@ import { SpidDialog } from '../../../_component/selectIdp/spidDialog';
 import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
 import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { ROUTES } from '@/app/[locale]/_utils/routes';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
 
 const SPID_LEVEL: SpidLevels = { type: 'L3' };
 
@@ -21,7 +22,7 @@ const Access = (): React.ReactElement => {
       event_category: 'UX',
       event_type: 'action',
     });
-    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L3);
+    redirectToCieLogin(SPID_LEVEL, ROUTES.LOGIN_L3, getOneIdentityEnv());
   };
 
   const handleSPIDLogin = () => {

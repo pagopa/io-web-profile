@@ -12,6 +12,7 @@ import { trackEvent } from '@/app/[locale]/_utils/mixpanel';
 import { storageLoginInfoOps } from '@/app/[locale]/_utils/storage';
 import { redirectToCieLogin } from '@/app/[locale]/_utils/cie';
 import { getIdpLoginUrl } from '@/app/[locale]/_utils/loginUrl';
+import { getOneIdentityEnv } from '@/app/[locale]/_utils/oneIdentity';
 
 const LoginErrorPage = () => {
   const searchParams = useSearchParams();
@@ -124,8 +125,9 @@ const LoginErrorPage = () => {
 
   const handleRetryLogin = () => {
     if (prevLoginInfo && prevLoginInfo.idpSecurityLevel && prevLoginInfo.idpId) {
+      const oneIdentityEnv = getOneIdentityEnv();
       if (prevLoginInfo.idpId === 'cie') {
-        redirectToCieLogin(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage);
+        redirectToCieLogin(prevLoginInfo.idpSecurityLevel, prevLoginInfo.loginPage, oneIdentityEnv);
       } else {
         storageLoginInfoOps.write({
           idpId: prevLoginInfo.idpId,
@@ -134,7 +136,11 @@ const LoginErrorPage = () => {
           loginPage: prevLoginInfo.loginPage,
         });
         window.location.assign(
-          getIdpLoginUrl({ idp: prevLoginInfo.idpId, spidLevel: prevLoginInfo.idpSecurityLevel })
+          getIdpLoginUrl({
+            idp: prevLoginInfo.idpId,
+            spidLevel: prevLoginInfo.idpSecurityLevel,
+            oneIdentityEnv,
+          })
         );
       }
     } else {
