@@ -1,4 +1,5 @@
 import { OneIdentityApi } from '../oneIdentityApi';
+import { env } from '@/app/[locale]/_utils/env';
 
 // retryingFetch is created at module load: mock it before importing the client
 const { fetchMock } = vi.hoisted(() => ({ fetchMock: vi.fn() }));
@@ -28,6 +29,10 @@ beforeEach(() => {
   fetchMock.mockReset();
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 describe('OneIdentityApi.getIdps', () => {
   test.each([
     ['prod', 'https://oneid.pagopa.it/idps'],
@@ -39,6 +44,20 @@ describe('OneIdentityApi.getIdps', () => {
 
     expect(fetchMock).toHaveBeenCalledWith(url);
   });
+
+  test.each(['prod', 'uat'] as const)(
+    'requests the %s list from the configured override url',
+    async oneIdentityEnv => {
+      vi.spyOn(env, 'NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL', 'get').mockReturnValue(
+        'http://localhost:7071/idps'
+      );
+      fetchMock.mockResolvedValue(jsonResponse([VALID_IDP]));
+
+      await OneIdentityApi.getIdps(oneIdentityEnv);
+
+      expect(fetchMock).toHaveBeenCalledWith('http://localhost:7071/idps');
+    }
+  );
 
   test('returns Ok with the list when the payload is valid', async () => {
     fetchMock.mockResolvedValue(jsonResponse([VALID_IDP]));
