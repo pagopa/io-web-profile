@@ -42,6 +42,14 @@
         {
           "type": "route",
           "uuid": "f1e81bab-c3c8-4869-99e2-637a056041d6"
+        },
+        {
+          "type": "route",
+          "uuid": "c5ba6039-9118-4c9a-8d7a-04ebbb09e772"
+        },
+        {
+          "type": "route",
+          "uuid": "bea744a2-c700-4cff-8500-428cbe4e05fd"
         }
       ]
     },
@@ -1471,14 +1479,46 @@
     },
     {
       "uuid": "f1e81bab-c3c8-4869-99e2-637a056041d6",
-      "documentation": "SPID login with rules",
+      "documentation": "Legacy SPID/CIE login (entityID, authLevel, RelayState). Set the 'mock_login_error' cookie (e.g. 19) on localhost to redirect to the error page.",
       "method": "get",
       "endpoint": "login",
       "responses": [
         {
+          "uuid": "6022efc1-4075-492a-bbb1-ed97eea2756c",
+          "statusCode": 302,
+          "label": "Login error (cookie mock_login_error=<errorCode>)",
+          "headers": [
+            {
+              "key": "Location",
+              "value": "http://localhost:3000/it/accedi/errore/?errorCode={{cookie 'mock_login_error'}}"
+            }
+          ],
+          "body": "",
+          "bodyType": "INLINE",
+          "default": false,
+          "rules": [
+            {
+              "target": "cookie",
+              "modifier": "mock_login_error",
+              "value": "^\\d+$",
+              "operator": "regex",
+              "invert": false
+            }
+          ],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
           "uuid": "d56f9580-22a0-4cb4-9078-18d8b0835ad2",
           "statusCode": 302,
-          "label": "Redirect with token",
+          "label": "Legacy - Redirect with token",
           "headers": [
             {
               "key": "Location",
@@ -1487,24 +1527,24 @@
           ],
           "body": "",
           "bodyType": "INLINE",
-          "default": true,
+          "default": false,
           "rules": [
             {
-              "target": "body",
+              "target": "query",
               "modifier": "entityID",
-              "value": "xx_testenv2",
-              "operator": "equals",
+              "value": ".+",
+              "operator": "regex",
               "invert": false
             },
             {
-              "target": "body",
+              "target": "query",
               "modifier": "authLevel",
-              "value": "SpidL2",
-              "operator": "equals",
+              "value": "^SpidL[123]$",
+              "operator": "regex",
               "invert": false
             },
             {
-              "target": "body",
+              "target": "query",
               "modifier": "RelayState",
               "value": "ioapp",
               "operator": "equals",
@@ -1516,7 +1556,31 @@
           "filePath": "",
           "databucketID": "",
           "sendFileAsBody": false,
-          "rulesOperator": "OR",
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d068bced-2745-4535-90ca-bc41b9bb2c00",
+          "statusCode": 302,
+          "label": "Fallback - Redirect with token",
+          "headers": [
+            {
+              "key": "Location",
+              "value": "http://localhost:3000/it/accedi/#token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imp3dF84Njo3NDoxZTozNTphZTphNjpkODo0YjpkYzplOTpmYzo4ZTphMDozNTo2ODpiNSJ9.eyJlbWFpbCI6InBpcHBvQHRlc3QuZW1haWwuaXQiLCJmYW1pbHlfbmFtZSI6InF3ZXJ0eSIsImZpc2NhbF9udW1iZXIiOiJRV1JQUFA4MEEwMUg1MDFGIiwibmFtZSI6InBpcHBvIiwiZnJvbV9hYSI6ZmFsc2UsInVpZCI6IjgzODQzODY0LWYzYzAtNGRlZi1iYWRiLTdmMTk3NDcxYjcyZSIsImxldmVsIjoiTDIiLCJpYXQiOjE2ODk2OTI4ODcsImV4cCI6MTY4OTcyNTI4NywiYXVkIjoiYXBpLmRldi5zZWxmY2FyZS5wYWdvcGEuaXQiLCJpc3MiOiJTUElEIiwianRpIjoiXzk0ZDJmZTYyMDQ2NTUyODRjMGRjIn0.EDbsdpQgXlJSzyVgRqZy7yuUILe5FUlaerC3n1gv6SQrNvljXJxgm3GTv0912UQ6VV85e4oxGgc4LrcvpyLYZcgVe-5-2gNfbYNIPbIWqicaX4GPucQrSq47H0NEIaAv6-3qI2l1IhdH--72zUls_911RoAg_JdINr7em0vxy7wEoqjWOxgEsfQhEauT8oyRV6dDDied5zA9YQPy7a7KlhvI6juwS4sCdFnaonNzhBcZnqW4qzpec2NaAb1xJuHnnTp_tdMz6zExEhupeopmYdtIzYHUvxfohHr1L7eDRzi5RKEUfnRIldajfQEX_NUL9UTU4EkCcwUs-rSIKskQog"
+            }
+          ],
+          "body": "",
+          "bodyType": "INLINE",
+          "default": true,
+          "rules": [],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
           "disableTemplating": false,
           "crudKey": "id",
           "callbacks": []
@@ -1915,6 +1979,180 @@
           "callbacks": []
         }
       ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "bea744a2-c700-4cff-8500-428cbe4e05fd",
+      "documentation": "OneIdentity SPID IdP list (set NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL=http://localhost:7071/idps)",
+      "method": "get",
+      "endpoint": "idps",
+      "responses": [
+        {
+          "uuid": "fce50a1b-4090-4e04-8b4b-796ccc208c4d",
+          "statusCode": 200,
+          "label": "Success",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"entityID\": \"https://loginspid.aruba.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://loginspid.aruba.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://loginspid.aruba.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"ArubaPEC S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://posteid.poste.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://posteid.poste.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://posteid.poste.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Poste Italiane SpA\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://identity.infocert.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://identity.infocert.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://identity.infocert.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"InfoCert S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://identity.sieltecloud.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://identity.sieltecloud.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://identity.sieltecloud.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Sielte S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://idp.namirialtsp.com/idp\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://idp.namirialtsp.com/idp/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://idp.namirialtsp.com/idp/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Namirial S.p.a.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://login.id.tim.it/affwebservices/public/saml2sso\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://login.id.tim.it/affwebservices/public/saml2sso/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://login.id.tim.it/affwebservices/public/saml2sso/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"TI Trust Technologies srl\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://spid.register.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"WARNING\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://spid.register.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://spid.register.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Register.it S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://id.lepida.it/idp/shibboleth\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://id.lepida.it/idp/shibboleth/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://id.lepida.it/idp/shibboleth/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Lepida S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://spid.intesigroup.com\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://spid.intesigroup.com/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://spid.intesigroup.com/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"Intesi Group S.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://id.eht.eu\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://id.eht.eu/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://id.eht.eu/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"EtnaHitech S.C.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://loginspid.infocamere.it\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"OK\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://loginspid.infocamere.it/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://loginspid.infocamere.it/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"InfoCamere S.C.p.A.\",\n    \"active\": true\n  },\n  {\n    \"entityID\": \"https://spid.teamsystem.com/idp\",\n    \"pointer\": \"LATEST_SPID\",\n    \"status\": \"DANGER\",\n    \"idpSSOEndpoints\": {\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\": \"https://spid.teamsystem.com/idp/sso\",\n      \"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\": \"https://spid.teamsystem.com/idp/sso\"\n    },\n    \"certificates\": [\n      \"MIIMOCKCERTIFICATE\"\n    ],\n    \"friendlyName\": \"TeamSystem s.p.a.\",\n    \"active\": true\n  }\n]",
+          "bodyType": "INLINE",
+          "default": true,
+          "rules": [],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4d96f489-af4e-422f-aa67-1f41d877a2d8",
+          "statusCode": 500,
+          "label": "Internal Server Error",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Internal Server Error\",\n  \"status\": 500\n}",
+          "bodyType": "INLINE",
+          "default": false,
+          "rules": [],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "type": "http",
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "c5ba6039-9118-4c9a-8d7a-04ebbb09e772",
+      "documentation": "OneIdentity v2 login (env, min_auth_level, idp). Set the 'mock_login_error' cookie (e.g. 19) on localhost to redirect to the error page.",
+      "method": "get",
+      "endpoint": "auth/v2/login",
+      "responses": [
+        {
+          "uuid": "346f5af5-5323-4262-acc7-c6ddefd9efca",
+          "statusCode": 302,
+          "label": "Login error (cookie mock_login_error=<errorCode>)",
+          "headers": [
+            {
+              "key": "Location",
+              "value": "http://localhost:3000/it/accedi/errore/?errorCode={{cookie 'mock_login_error'}}"
+            }
+          ],
+          "body": "",
+          "bodyType": "INLINE",
+          "default": false,
+          "rules": [
+            {
+              "target": "cookie",
+              "modifier": "mock_login_error",
+              "value": "^\\d+$",
+              "operator": "regex",
+              "invert": false
+            }
+          ],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "0d2fb11f-f9b4-4fa2-b879-ddf7d1a20f89",
+          "statusCode": 302,
+          "label": "Redirect with token",
+          "headers": [
+            {
+              "key": "Location",
+              "value": "http://localhost:3000/it/accedi/#token=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Imp3dF84Njo3NDoxZTozNTphZTphNjpkODo0YjpkYzplOTpmYzo4ZTphMDozNTo2ODpiNSJ9.eyJlbWFpbCI6InBpcHBvQHRlc3QuZW1haWwuaXQiLCJmYW1pbHlfbmFtZSI6InF3ZXJ0eSIsImZpc2NhbF9udW1iZXIiOiJRV1JQUFA4MEEwMUg1MDFGIiwibmFtZSI6InBpcHBvIiwiZnJvbV9hYSI6ZmFsc2UsInVpZCI6IjgzODQzODY0LWYzYzAtNGRlZi1iYWRiLTdmMTk3NDcxYjcyZSIsImxldmVsIjoiTDIiLCJpYXQiOjE2ODk2OTI4ODcsImV4cCI6MTY4OTcyNTI4NywiYXVkIjoiYXBpLmRldi5zZWxmY2FyZS5wYWdvcGEuaXQiLCJpc3MiOiJTUElEIiwianRpIjoiXzk0ZDJmZTYyMDQ2NTUyODRjMGRjIn0.EDbsdpQgXlJSzyVgRqZy7yuUILe5FUlaerC3n1gv6SQrNvljXJxgm3GTv0912UQ6VV85e4oxGgc4LrcvpyLYZcgVe-5-2gNfbYNIPbIWqicaX4GPucQrSq47H0NEIaAv6-3qI2l1IhdH--72zUls_911RoAg_JdINr7em0vxy7wEoqjWOxgEsfQhEauT8oyRV6dDDied5zA9YQPy7a7KlhvI6juwS4sCdFnaonNzhBcZnqW4qzpec2NaAb1xJuHnnTp_tdMz6zExEhupeopmYdtIzYHUvxfohHr1L7eDRzi5RKEUfnRIldajfQEX_NUL9UTU4EkCcwUs-rSIKskQog"
+            }
+          ],
+          "body": "",
+          "bodyType": "INLINE",
+          "default": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "env",
+              "value": "^(UAT|PROD)$",
+              "operator": "regex",
+              "invert": false
+            },
+            {
+              "target": "query",
+              "modifier": "min_auth_level",
+              "value": "^SpidL[123]$",
+              "operator": "regex",
+              "invert": false
+            },
+            {
+              "target": "query",
+              "modifier": "idp",
+              "value": ".+",
+              "operator": "regex",
+              "invert": false
+            }
+          ],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "258a3dd6-db3f-4931-bfcc-4cd90f7bd3ce",
+          "statusCode": 400,
+          "label": "Bad Request - missing or invalid query params",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"Expected env=UAT|PROD, min_auth_level=SpidL1|SpidL2|SpidL3 and idp\"\n}",
+          "bodyType": "INLINE",
+          "default": true,
+          "rules": [],
+          "fallbackTo404": false,
+          "latency": 0,
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "type": "http",
       "responseMode": null,
       "streamingMode": null,
       "streamingInterval": 0

@@ -5,6 +5,8 @@ const nonempty = z
   .string()
   .trim()
   .min(1);
+/** Unset and empty (`VAR=` in a .env file) both mean "not configured" */
+const optionalHttpUrl = z.preprocess(value => (value === '' ? undefined : value), httpUrl.optional());
 
 const envSchema = z.object({
   NEXT_PUBLIC_URL_SPID_LOGIN: httpUrl,
@@ -12,6 +14,8 @@ const envSchema = z.object({
   NEXT_PUBLIC_ONE_IDENTITY_LOGIN_URL: httpUrl,
   NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID_UAT: nonempty,
   NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID_PROD: nonempty,
+  /** Local development only: overrides the OneIdentity IdP list url of every environment (e.g. Mockoon) */
+  NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL: optionalHttpUrl,
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -33,4 +37,5 @@ export const env = parseEnv({
     process.env.NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID_UAT,
   NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID_PROD:
     process.env.NEXT_PUBLIC_ONE_IDENTITY_CIE_ENTITY_ID_PROD,
+  NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL: process.env.NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL,
 });

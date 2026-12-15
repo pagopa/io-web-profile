@@ -41,7 +41,8 @@ const ONE_IDENTITY_URLS: Record<
   },
 };
 
-export const getOneIdentityIdpsUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].idps;
+export const getOneIdentityIdpsUrl = (oneIdentityEnv: OneIdentityEnv) =>
+  env.NEXT_PUBLIC_ONE_IDENTITY_IDPS_URL ?? ONE_IDENTITY_URLS[oneIdentityEnv].idps;
 
 export const getOneIdentityCdnBaseUrl = (env: OneIdentityEnv) => ONE_IDENTITY_URLS[env].cdnBaseUrl;
 
