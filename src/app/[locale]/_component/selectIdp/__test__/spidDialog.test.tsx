@@ -123,6 +123,20 @@ describe('SpidDialog', () => {
       );
     });
 
+    test('closes the dialog after starting the login, so it is not left loading on back', async () => {
+      useGetIdpsMock.mockReturnValue({ idps: IDPS, loading: false, error: false });
+      const onClose = vi.fn();
+
+      await renderSpidDialog(true, onClose);
+      fireEvent.click(screen.getByLabelText('Poste ID'));
+
+      expect(assignMock).toHaveBeenCalled();
+      expect(onClose).toHaveBeenCalledTimes(1);
+      expect(assignMock.mock.invocationCallOrder[0]).toBeLessThan(
+        onClose.mock.invocationCallOrder[0]
+      );
+    });
+
     test('shows the error state when the list cannot be loaded', async () => {
       useGetIdpsMock.mockReturnValue({ idps: [], loading: false, error: true });
 
