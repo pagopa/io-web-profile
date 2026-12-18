@@ -91,7 +91,7 @@ jobs:
 
     steps:
       - name: Azure Login
-        uses: pagopa/dx/actions/csp-login@main
+        uses: pagopa/dx/actions/csp-login@d2ad542b1eaa148b085191b7c7475eb90596967c # main
         env:
           ARM_USE_OIDC: true
           ARM_CLIENT_ID: ${{ env.ARM_CLIENT_ID }}
@@ -105,7 +105,7 @@ jobs:
           name: StaticSite
 
       - name: Deploy to Azure
-        uses: pagopa/dx/actions/static-assets-deploy@main
+        uses: pagopa/dx/actions/static-assets-deploy@d2ad542b1eaa148b085191b7c7475eb90596967c # main
         with:
           storage_account_name: ${{ env.STORAGE_ACCOUNT_NAME }}
           blob_container_name: $web
