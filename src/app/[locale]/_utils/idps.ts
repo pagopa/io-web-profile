@@ -64,12 +64,6 @@ const IDPS: { identityProviders: IdentityProvider[]; richiediSpid: string } = {
       imageUrl: 'https://assets.io.pagopa.it/spid/idps/spid-idp-lepidaid.png',
     },
     {
-      identifier: 'TeamSystem',
-      entityId: 'teamsystemid',
-      name: 'TeamSystem',
-      imageUrl: 'https://assets.io.pagopa.it/spid/idps/spid-idp-teamsystemid.png',
-    },
-    {
       identifier: 'EtnaHitech',
       entityId: 'ehtid',
       name: 'Etna Hitech S.C.p.A.',
